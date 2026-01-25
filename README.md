@@ -33,6 +33,18 @@ asyncio.run(main())
 context = await browser.new_context()
 await context.close()
 ```
+### Element selection
+Select elements using various locator strategies for reliable automation.
+```Python
+element = page.locator("#element")  # CSS
+by_text = page.get_by_text("Submit")  # Text
+by_label = page.get_by_label("Username")  # Label
+by_role = page.get_by_role("button", name="Submit")  # ARIA role
+by_ph = page.get_by_placeholder("Enter your email")  # Placeholder
+by_alt = page.get_by_alt_text("Company Logo")  # Alt text
+by_title = page.get_by_title("Close")  # Title attr
+by_testid = page.get_by_test_id("submit-button")  # data-testid
+```
 
 ### Page / Tab Management
 ```Python
